@@ -17,6 +17,17 @@ This is the primary project access & management app.
    2. Ravelry - filtered list of ravelry patterns and notes
    3. Assorted Links - filtered list of random links and notes
 
+
+
+For drawings in embroidery projects I should be able to go through a "thread blocking" workflow where it 
+
+1. identifies the DMC thread colors in a drawing
+2. lets me approve them as distinct colors, merge, or disregard a color. 
+3. creates a mapping from 1-# to the DMC color codes
+4. generates a legend
+5. generates labeled version of the drawing
+6. shows me what colors I have and what I need to purchase (based on the thread tracker); allows me to add all missing colors to the shopping list for the project and "cart"
+
 ## Desired File Types
 
 1. Stitch counter - Allow multiple labeled counters on a single screen for a project. Add indicator to show whether I'm counting at the end of a row or the beginning (includes in-progress row?). Allow setting a goal for the counter
@@ -24,4 +35,4 @@ This is the primary project access & management app.
 3. Notes - Rich text editor
 4. Shopping List - (allows note for an item, store I'm planning to get it from, etc). click button to add to "cart" so I get it the next time I'm out
 5. Image (png or jpeg)
-6. Link (with optional attached note) 
+6. Link (with optional attached note)

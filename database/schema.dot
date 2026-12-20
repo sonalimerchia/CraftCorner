@@ -1,0 +1,71 @@
+digraph schema {
+    rankdir=LR;
+    node [shape=plaintext, fontname="Helvetica"];
+    edge [arrowhead=dot, arrowtail=none, dir=forward];
+
+    user [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+        <tr><td bgcolor="lightgrey" colspan="2"><b>User</b></td></tr>
+        <tr><td port="id" align="left">id</td><td port="id_r" align="left">uuid</td></tr>
+        <tr><td port="name" align="left">name</td><td port="name_r" align="left">string</td></tr>
+      </table>>];
+
+    project [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+        <tr><td bgcolor="lightgrey" colspan="2"><b>Project</b></td></tr>
+        <tr><td port="id" align="left">id</td><td port="id_r" align="left">uuid</td></tr>
+        <tr><td port="name" align="left">name</td><td port="name_r" align="left">string</td></tr>
+        <tr><td port="user_id" align="left">user_id</td><td port="user_id_r" align="left">uuid</td></tr>
+        <tr><td port="path" align="left">path</td><td port="path_r" align="left">string</td></tr>
+        <tr><td port="status" align="left">status</td><td port="status_r" align="left">enum</td></tr>
+        <tr><td port="type" align="left">type</td><td port="type_r" align="left">enum</td></tr>
+        <tr><td port="deadline" align="left">deadline</td><td port="deadline_r" align="left">date?</td></tr>
+        <tr><td port="recipient" align="left">recipient</td><td port="recipient_r" align="left">string?</td></tr>
+      </table>>];
+
+    document [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+        <tr><td bgcolor="lightgrey" colspan="2"><b>Document</b></td></tr>
+        <tr><td port="id" align="left">id</td><td port="id_r" align="left">uuid</td></tr>
+        <tr><td port="name" align="left">name</td><td port="name_r" align="left">string</td></tr>
+        <tr><td port="project_id" align="left">project_id</td><td port="project_id_r" align="left">uuid?</td></tr>
+        <tr><td port="path" align="left">path</td><td port="path_r" align="left">string?</td></tr>
+        <tr><td port="type" align="left">type</td><td port="type_r" align="left">enum</td></tr>
+        <tr><td port="created_at" align="left">created_at</td><td port="created_at_r" align="left">ts</td></tr>
+        <tr><td port="updated_at" align="left">updated_at</td><td port="updated_at_r" align="left">ts</td></tr>
+      </table>>];
+
+    shopping_list_item [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+        <tr><td bgcolor="lightgrey" colspan="2"><b>ShoppingListItem</b></td></tr>
+        <tr><td port="id" align="left">id</td><td port="id_r" align="left">uuid</td></tr>
+        <tr><td port="name" align="left">name</td><td port="name_r" align="left">string</td></tr>
+        <tr><td port="user_id" align="left">user_id</td><td port="user_id_r" align="left">uuid</td></tr>
+        <tr><td port="list_id" align="left">list_id</td><td port="list_id_r" align="left">uuid?</td></tr>
+        <tr><td port="store" align="left">store</td><td port="store_r" align="left">string?</td></tr>
+        <tr><td port="note" align="left">note</td><td port="note_r" align="left">text</td></tr>
+        <tr><td port="quantity" align="left">quantity</td><td port="quantity_r" align="left">int = 1</td></tr>
+        <tr><td port="in_hand" align="left">in_hand</td><td port="in_hand_r" align="left">bool = false</td></tr>
+      </table>>];
+
+    thread_tracker [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+        <tr><td bgcolor="lightgrey" colspan="2"><b>Thread Tracker</b></td></tr>
+        <tr><td port="dmc_id" align="left">dmc_id</td><td port="dmc_id_r" align="left">int</td></tr>
+        <tr><td port="user_id" align="left">user_id</td><td port="user_id_r" align="left">uuid</td></tr>
+        <tr><td port="red" align="left">red</td><td port="red_r" align="left">int [0, 255]</td></tr>
+        <tr><td port="green" align="left">green</td><td port="green_r" align="left">int [0, 255]</td></tr>
+        <tr><td port="blue" align="left">blue</td><td port="blue_r" align="left">int [0, 255]</td></tr>
+        <tr><td port="lightness" align="left">lightness</td><td port="lightness_r" align="left">int [0, 100]</td></tr>
+        <tr><td port="alpha" align="left">alpha</td><td port="alpha_r" align="left">int [-128, 127]</td></tr>
+        <tr><td port="beta" align="left">beta</td><td port="beta_r" align="left">int [-128, 127]</td></tr>
+        <tr><td port="owned" align="left">owned</td><td port="owned_r" align="left">bool</td></tr>
+      </table>>];
+
+    // Foreign keys: referencing column -> referenced column
+    project:user_id_r:e            -> user:id:w;
+    document:project_id_r:e        -> project:id:w;
+    shopping_list_item:user_id_r:e -> user:id:w;
+    shopping_list_item:list_id_r:e -> document:id:w;
+    thread_tracker:user_id_r:e     -> user:id:w;
+}
