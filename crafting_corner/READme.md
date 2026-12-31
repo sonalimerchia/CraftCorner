@@ -1,6 +1,6 @@
 # CraftCorner
 
-This is the primary project access & management app.
+This is the primary project access & management app. It will be built in Rust as a PWA. Authentication will be via Google. 
 
 ## Desired Tabs
 
