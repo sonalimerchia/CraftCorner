@@ -1,0 +1,13 @@
+digraph ccdf_layer_control {
+    node [shape=plaintext, fontname="Helvetica"];
+
+    ccdf_layer_control [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="lightgrey" colspan="5"><b>Layer Control Entry (15 bytes)</b></td></tr>
+        <tr><td border="0" width="50">Offset</td><td border="0" width="155">+0</td><td border="0" width="155">+1</td><td border="0" width="155">+2</td><td border="0" width="155">+3</td></tr>
+        <tr><td border="0" align="right">0</td><td>Opacity</td><td>Flags</td><td>Compression</td><td>CRC32 [0]</td></tr>
+        <tr><td border="0" align="right">4</td><td colspan="3">CRC32 [1..3]</td><td>Compressed Size [0]</td></tr>
+        <tr><td border="0" align="right">8</td><td colspan="3">Compressed Size [1..3]</td><td>Uncompressed Size [0]</td></tr>
+        <tr><td border="0" align="right">12</td><td colspan="3">Uncompressed Size [1..3]</td><td border="0" colspan="1"></td></tr>
+      </table>>];
+}

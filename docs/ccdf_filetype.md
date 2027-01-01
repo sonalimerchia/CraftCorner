@@ -98,3 +98,42 @@ Total Size = $\ell \times 15$ bytes
 #### Layer Data
 
 Total Size = $\Sigma_{i=0}^{\ell-1} c_i$
+
+## Byte Layout
+
+Diagrams show bytes in file order, 4 bytes per row. Offsets are in decimal. `[n]` marks which bytes of a field are shown when it wraps across rows; `[0]` is the least significant byte.
+
+The diagrams are generated from the `.dot` files next to this one. After editing them, re-render from the repo root with:
+
+```sh
+for f in docs/ccdf_*.dot; do dot -Tsvg "$f" -o "${f%.dot}.svg"; done
+```
+
+## Palette Entry, Thumbnail Pixel and Uncompressed Layer Pixel (4 bytes)
+
+![Color layout](./ccdf_color.svg)
+
+## Whole File
+
+![CCDF file layout](./ccdf_file.svg)
+
+### Control Bytes Header (22 bytes)
+
+All 8 flag bits are currently reserved and set to 0.
+
+![Control bytes header layout](./ccdf_header.svg)
+
+
+### Layer Control Entry (15 bytes, repeated for each layer)
+
+Offsets are relative to the start of the entry. Entry $i$ starts at $22 + 4\rho + 4 \cdot tw \cdot th + 15i$. Entries are packed with no padding.
+
+![Layer control entry layout](./ccdf_layer_control.svg)
+
+Layer flags:
+
+![Layer flags layout](./ccdf_layer_flags.svg)
+
+### Layer Data
+
+Layers are stored back to back with no padding, in the same order as their control entries. Layer $i$ starts at $22 + 4\rho + 4 \cdot tw \cdot th + 15\ell + \Sigma_{j=0}^{i-1} c_j$.
