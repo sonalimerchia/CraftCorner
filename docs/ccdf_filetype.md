@@ -41,7 +41,7 @@ Pixels are always stored in this order (all 8uint ranging 0 to 255):
 
 There are five primary portions of ccdf. 
 1. Control Bytes Header
-2. Palette - Subset of DMC colors selected to be in this work
+2. Palette - Subset colors selected to be in this work
 3. Thumbnail - A precomputed smaller image of the work for display
 4. Layer Controls - Information about how to interpret compressed layers
 5. Layer Data - Compressed layers that are in the ccdf
@@ -62,12 +62,12 @@ Control information for how to interpret the rest of this datatype.
 | Width | $w$ | The width of the canvas in pixels. Max 10,000 | 16-bit uint | 2 bytes | 
 | Height | $h$ | The height of the canvas in pixels. Max 10,000 | 16-bit uint | 2 bytes | 
 | Base Color | | The color of the base canvas painted under layer 0. | sRGB | $\theta$ bytes | 
-| CRC32 Checksum  | | Checksum for the control portion of the file (everything except the compressed layers) | 32-bit uint | 4 bytes | 
+| CRC32 Checksum  | | Checksum for the control portion of the file (everything except the compressed layers, this field set to zeros during checksum computation) | 32-bit uint | 4 bytes | 
 
 Total size = (18 + $\theta$) bytes
 
 #### Palette 
-Subset of DMC colors selected to be in this work
+Subset of colors selected to be in this work
 
 Total size = $\rho \times \theta$ bytes 
 
@@ -87,7 +87,7 @@ Control information for how to interpret each of the layers. Array of all layers
 | &emsp;*Visibility* | | Whether the current layer is visible (T if visible; F otherwise) | bool | 1 bit |
 | &emsp;*isLine* | | T if the current layer refers to an "outline" of the embroidery file; F otherwise | bool | 1 bit |
 | &emsp;*Reserve* | | Space for future flags; all set to 0 | bool | 6 bit | 
-| Compression | | The code for the compression method chosen to compress this layer (uncompressed, zlib, LZ4, etc) | 8-bit uint | 1 byte | 
+| Compression | | The code for the compression method chosen to compress this layer (see compression codes above) | 8-bit uint | 1 byte | 
 | CRC32 Checksum  | | Checksum for the compressed layers | 32-bit uint | 4 bytes | 
 | Compressed Size | $c$ |  The compressed size of the image $0 \leq x \leq 2^{30}$ | 32-bit uint | 4 bytes |
 | Uncompressed Size | | The uncompressed size of the image $0 \leq x \leq 2^{30}$. Should always be $\theta wh$, used to verify compression. | 32-bit uint | 4 bytes |
