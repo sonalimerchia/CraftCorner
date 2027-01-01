@@ -51,7 +51,7 @@ digraph schema {
     thread_tracker [label=<
       <table border="0" cellborder="1" cellspacing="0" cellpadding="4">
         <tr><td bgcolor="lightgrey" colspan="2"><b>Thread Tracker</b></td></tr>
-        <tr><td port="dmc_id" align="left">dmc_id</td><td port="dmc_id_r" align="left">int</td></tr>
+        <tr><td port="dmc_id" align="left">dmc_id</td><td port="dmc_id_r" align="left">varchar(10)</td></tr>
         <tr><td port="user_id" align="left">user_id</td><td port="user_id_r" align="left">uuid</td></tr>
         <tr><td port="red" align="left">red</td><td port="red_r" align="left">int [0, 255]</td></tr>
         <tr><td port="green" align="left">green</td><td port="green_r" align="left">int [0, 255]</td></tr>
