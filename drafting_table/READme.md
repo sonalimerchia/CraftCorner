@@ -2,7 +2,7 @@
 
 
 
-This is an app that will be built with SwiftUI to be downloaded on my iPad. It will have the tools required to load my custom file type from the backend service, edit the drawing, and save it back to the cloud. 
+This is an app that will be built with SwiftUI to be downloaded on my iPad. It will have the tools required to load my custom file type from the backend service, edit the file-specific palette, and save it back to the cloud. 
 
 ## Capabilities I want to have
 
@@ -18,5 +18,6 @@ This is an app that will be built with SwiftUI to be downloaded on my iPad. It w
 - Image Upload/translation
 - Grid overlay
 - Export to PNG & SVG
+    - Use potrace on "line" layers for SVG
 - DMC-only palette
-- Drawing palette (specific to file)
+- File-specific palette
