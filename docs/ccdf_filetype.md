@@ -103,10 +103,10 @@ Total Size = $\Sigma_{i=0}^{\ell-1} c_i$
 
 Diagrams show bytes in file order, 4 bytes per row. Offsets are in decimal. `[n]` marks which bytes of a field are shown when it wraps across rows; `[0]` is the least significant byte.
 
-The diagrams are generated from the `.dot` files next to this one. After editing them, re-render from the repo root with:
+The diagrams are generated from the `.dot` files in [charts](./charts). After editing them, re-render from the repo root with:
 
 ```sh
-for f in docs/ccdf_*.dot; do dot -Tsvg "$f" -o "${f%.dot}.svg"; done
+make regenerate-charts
 ```
 
 ## Palette Entry, Thumbnail Pixel and Uncompressed Layer Pixel (4 bytes)
