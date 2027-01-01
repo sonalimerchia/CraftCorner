@@ -170,7 +170,7 @@
 <polygon fill="none" stroke="black" points="380.5,-204 380.5,-229 444.5,-229 444.5,-204 380.5,-204"/>
 <text text-anchor="start" x="385.5" y="-212.8" font-family="Helvetica,sans-Serif" font-size="14.00">dmc_id</text>
 <polygon fill="none" stroke="black" points="444.5,-204 444.5,-229 537.5,-229 537.5,-204 444.5,-204"/>
-<text text-anchor="start" x="449.5" y="-212.8" font-family="Helvetica,sans-Serif" font-size="14.00">int</text>
+<text text-anchor="start" x="449.5" y="-212.8" font-family="Helvetica,sans-Serif" font-size="14.00">varchar(10)</text>
 <polygon fill="none" stroke="black" points="380.5,-179 380.5,-204 444.5,-204 444.5,-179 380.5,-179"/>
 <text text-anchor="start" x="385.5" y="-187.8" font-family="Helvetica,sans-Serif" font-size="14.00">user_id</text>
 <polygon fill="none" stroke="black" points="444.5,-179 444.5,-204 537.5,-204 537.5,-179 444.5,-179"/>

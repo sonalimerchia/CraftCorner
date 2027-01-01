@@ -30,7 +30,7 @@ Migrations and models live in the [backend folder](../backend/READme.md). This w
 - name (string)
 - project_id (FK to Project, optional for links only - means unassociated research link)
 - path (string, optional - path in CloudStorage; Not set for shoppinglist)
-- type (enum StitchCounter, Embroidery Planning File, Note, ShoppingList, Image, Link)
+- type (enum StitchCounter, Crafting Corner Draft File, Note, ShoppingList, Image, Link)
 - created_at (ts)
 - updated_at (ts)
 

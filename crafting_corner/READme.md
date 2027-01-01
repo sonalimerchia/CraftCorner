@@ -19,9 +19,9 @@ This is the primary project access & management app. It will be built in Rust as
 
 
 
-For embroidery planning files I should be able to go through a "thread blocking" workflow where it 
+For Crafting Corner Draft Files I should be able to go through a "thread blocking" workflow where it 
 
-1. identifies the DMC thread colors in an embroidery planning files
+1. identifies the DMC thread colors in a Crafting Corner Draft File
 2. lets me approve them as distinct colors, merge, or disregard a color. 
 3. creates a mapping from 1-# to the DMC color codes
 4. generates a legend
@@ -31,7 +31,7 @@ For embroidery planning files I should be able to go through a "thread blocking"
 ## Desired File Types
 
 1. Stitch counter - Allow multiple labeled counters on a single screen for a project. Add indicator to show whether I'm counting at the end of a row or the beginning (includes in-progress row?). Allow setting a goal for the counter
-2. Embroidery Planning File (.epf)
+2. Crafting Corner Draft File (.ccdf)
 3. Notes - Rich text editor
 4. Shopping List - (allows note for an item, store I'm planning to get it from, etc). click button to add to "cart" so I get it the next time I'm out
 5. Image (png or jpeg)

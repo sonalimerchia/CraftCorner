@@ -1,8 +1,8 @@
-# EPF FileType
+# CCDF FileType
 
 I'm going to define a custom filetype for this project since I will be making my own embroidery planning software. This is where I will put info about the rules and set-up of the filetype
 
-The extension stands for EmbroideryPlanningFile
+The extension stands for Crafting Corner Draft File
 
 ## Interpretation rules
 
@@ -33,20 +33,20 @@ Pixels are always stored in this order (all 8uint ranging 0 to 255):
 
 ### Storage Format
 
-There are five primary portions of epf. 
+There are five primary portions of ccdf. 
 1. Control Bytes Header
 2. Palette - Subset of DMC colors selected to be in this work
 3. Thumbnail - A precomputed smaller image of the work for display
 4. Layer Controls - Information about how to interpret compressed layers
-5. Layer Data - Compressed layers that are in the epf
+5. Layer Data - Compressed layers that are in the ccdf
 
 #### Control Bytes Header 
 Control information for how to interpret the rest of this datatype. 
 
 | Component | Shorthand | Description | DataType | Size | 
 | -- | -- | -- |  -- | -- |
-| Extension magic bytes | | Six bytes representing EPF4CC in ascii to determine that the file is indeed a (hopefully uncorrupted) EPF File | 8-bit uint | 6 bytes |
-| Version | | The version of EPF we are dealing with; Starts at 0 | 8-bit uint | 1 byte | 
+| Extension magic bytes | | Four bytes representing CCDF in ascii to determine that the file is indeed a (hopefully uncorrupted) CCDF File | 8-bit uint | 4 bytes |
+| Version | | The version of CCDF we are dealing with; Starts at 0 | 8-bit uint | 1 byte | 
 | Flags | | Assorted flags that apply to the file |  | 1 byte | 
 | &emsp;*DMC Only* | | Only allow DMC colors (T/F) | bool | 1 bit |
 | &emsp;*Reserve* | | Space for future flags; all set to 0 | bool | 7 bit | 
@@ -59,7 +59,7 @@ Control information for how to interpret the rest of this datatype.
 | Base Color | | The color of the base canvas painted under layer 0. | sRGB | $\theta$ bytes | 
 | CRC32 Checksum  | | Checksum for the entire file | 32-bit uint | 4 bytes | 
 
-Total size = (20 + $\theta$) bytes
+Total size = (18 + $\theta$) bytes
 
 #### Palette 
 Subset of DMC colors selected to be in this work
