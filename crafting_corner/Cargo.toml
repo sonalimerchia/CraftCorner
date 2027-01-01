@@ -1,0 +1,29 @@
+[workspace]
+members = ["ccdf"]
+
+[package]
+name = "crafting_corner"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+console_error_panic_hook = "0.1"
+leptos = { version = "0.8", features = ["csr"] }
+leptos_router = "0.8"
+
+# Tuned for download size.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Decompression and compositing are CPU-bound, so favor speed there.
+[profile.release.package.ccdf]
+opt-level = 3
+[profile.release.package.flate2]
+opt-level = 3
+[profile.release.package.miniz_oxide]
+opt-level = 3
