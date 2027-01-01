@@ -7,29 +7,35 @@ The extension stands for Crafting Corner Draft File
 ## Interpretation rules
 
 * All bytes are in little-endian. 
-* All representations of 2 dimensional objects are in row-major order
+* All representations of 2 dimensional objects are in row-major order w/ $(0, 0)$ being the top left
 * Layer 0 is at the bottom with subsequent layers placed on top
 * Control struct components (for the overall file and layers) appear in the order provided in the file description
+* Opacity is always a representation of a normalized mapping; 0 is transparent 255 is fully opaque
+* Flags are listed from most significant bit to least.
+* CRC32 is specificially CRC-32/ISO-HDLC
+
 
 ## Compression Codes 
 
 | Code | Description | 
 | -- | -- | 
 | 0 | Uncompressed | 
-| 1 | zlib | 
-| 2 | LZ4 |
+| 1 | RFC 1950 zlib | 
+| 2 | RFC 1951 raw DEFLATE |
 
 ## Design
 
 ### Color Format 
 All colors are in RGBa (displays sRGB) with the alpha straight (not premultiplied).
-Color is therefore 4 channels, 1 byte per channel for 4 bytes total per pixel. ($\theta$ = 4 bytes)
+Color is therefore 4 channels, 1 byte per channel for 4 bytes total per pixel. ($\theta$ = 4 bytes).
+
+While the actual canvas will not associate colors with DMC codes, there will be controls allowing one to only use DMC colors if desired. The thread blocking workflow will determine DMC colors based on the raw RGB of this image. 
 
 Pixels are always stored in this order (all 8uint ranging 0 to 255): 
 1. $R$ - Red channel
 2. $G$ - Green channel
 3. $B$ - Blue channel
-4. $\alpha$ - representing a normalized mapping; 0 is transparent 255 is fully opaque
+4. $\alpha$ - Opacity (alpha) channel
 
 ### Storage Format
 
@@ -48,16 +54,15 @@ Control information for how to interpret the rest of this datatype.
 | Extension magic bytes | | Four bytes representing CCDF in ascii to determine that the file is indeed a (hopefully uncorrupted) CCDF File | 8-bit uint | 4 bytes |
 | Version | | The version of CCDF we are dealing with; Starts at 0 | 8-bit uint | 1 byte | 
 | Flags | | Assorted flags that apply to the file |  | 1 byte | 
-| &emsp;*DMC Only* | | Only allow DMC colors (T/F) | bool | 1 bit |
-| &emsp;*Reserve* | | Space for future flags; all set to 0 | bool | 7 bit | 
+| &emsp;*Reserve* | | Space for future flags; all set to 0 | bool | 8 bit | 
 | Number of Layers | $\ell$ | The number of layers that are compressed and saved on the tail end of the stored file | 8-bit uint | 1 byte |
 | Number of Palette Colors | $\rho$ | The number of palette colors stored in the file | 8-bit uint | 1 byte | 
 | Thumbnail Width | $tw$ | The width of the thumbnail picture | 8-bit uint | 1 byte | 
 | Thumbnail Height | $th$ | The height of the thumbnail picture | 8-bit uint | 1 byte | 
-| Width | $w$ | The width of the canvas in pixels | 16-bit uint | 2 bytes | 
-| Height | $h$ | The height of the canvas in pixels | 16-bit uint | 2 bytes | 
+| Width | $w$ | The width of the canvas in pixels. Max 10,000 | 16-bit uint | 2 bytes | 
+| Height | $h$ | The height of the canvas in pixels. Max 10,000 | 16-bit uint | 2 bytes | 
 | Base Color | | The color of the base canvas painted under layer 0. | sRGB | $\theta$ bytes | 
-| CRC32 Checksum  | | Checksum for the entire file | 32-bit uint | 4 bytes | 
+| CRC32 Checksum  | | Checksum for the control portion of the file (everything except the compressed layers) | 32-bit uint | 4 bytes | 
 
 Total size = (18 + $\theta$) bytes
 
@@ -84,10 +89,11 @@ Control information for how to interpret each of the layers. Array of all layers
 | &emsp;*Reserve* | | Space for future flags; all set to 0 | bool | 6 bit | 
 | Compression | | The code for the compression method chosen to compress this layer (uncompressed, zlib, LZ4, etc) | 8-bit uint | 1 byte | 
 | CRC32 Checksum  | | Checksum for the compressed layers | 32-bit uint | 4 bytes | 
-| Compressed Size | $c$ |  The compressed size of the image $0 \leq x \leq 2^{34}$ | 64-bit uint | 8 bytes |
-| Uncompressed Size | | The uncompressed size of the image $0 \leq x \leq 2^{34}$. Should always be $\theta wh$, used to verify compression. | 64-bit uint | 8 bytes |
+| Compressed Size | $c$ |  The compressed size of the image $0 \leq x \leq 2^{30}$ | 32-bit uint | 4 bytes |
+| Uncompressed Size | | The uncompressed size of the image $0 \leq x \leq 2^{30}$. Should always be $\theta wh$, used to verify compression. | 32-bit uint | 4 bytes |
+ 
 
-Total Size = $\ell \times 23$ bytes
+Total Size = $\ell \times 15$ bytes
 
 #### Layer Data
 
