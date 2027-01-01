@@ -1,0 +1,15 @@
+digraph ccdf_header {
+    node [shape=plaintext, fontname="Helvetica"];
+
+    ccdf_header [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="lightgrey" colspan="5"><b>Control Bytes Header (22 bytes)</b></td></tr>
+        <tr><td border="0" width="50">Offset</td><td border="0" width="155">+0</td><td border="0" width="155">+1</td><td border="0" width="155">+2</td><td border="0" width="155">+3</td></tr>
+        <tr><td border="0" align="right">0</td><td colspan="4">Magic "CCDF" (0x43 0x43 0x44 0x46)</td></tr>
+        <tr><td border="0" align="right">4</td><td>Version</td><td>Flags</td><td>Num Layers (ℓ)</td><td>Num Colors (ρ)</td></tr>
+        <tr><td border="0" align="right">8</td><td>Thumb Width (tw)</td><td>Thumb Height (th)</td><td colspan="2">Width (w)</td></tr>
+        <tr><td border="0" align="right">12</td><td colspan="2">Height (h)</td><td>Base R</td><td>Base G</td></tr>
+        <tr><td border="0" align="right">16</td><td>Base B</td><td>Base A</td><td colspan="2">CRC32 [0..1]</td></tr>
+        <tr><td border="0" align="right">20</td><td colspan="2">CRC32 [2..3]</td><td border="0" colspan="2"></td></tr>
+      </table>>];
+}

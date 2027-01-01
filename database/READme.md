@@ -30,11 +30,9 @@ Migrations and models live in the [backend folder](../backend/READme.md). This w
 - name (string)
 - project_id (FK to Project, optional for links only - means unassociated research link)
 - path (string, optional - path in CloudStorage; Not set for shoppinglist)
-- type (enum StitchCounter, Drawing, Note, ShoppingList, Image, Link)
+- type (enum StitchCounter, Crafting Corner Draft File, Note, ShoppingList, Image, Link)
 - created_at (ts)
 - updated_at (ts)
-
-Note: if I change the way the blob is interpreted for any of the document types, I will add a column for encoding_version,  push a change that explicitly sets encoding_version=2 for all new documents of that type/1 for all unedited blob types, set all null values in that column to 1, and make the column required. 
 
 ### ShoppingListItem
 
@@ -51,7 +49,7 @@ Note: when hit a "checked out" button, delete all shopping list items that are "
 
 ### Thread Tracker
 
-- dmc_id (int)
+- dmc_id (varchar 10)
 - user_id (uuid, FK to user)
 - red (int <= 255)
 - green (int <= 255)

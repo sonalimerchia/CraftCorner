@@ -1,0 +1,14 @@
+digraph ccdf_file {
+    node [shape=plaintext, fontname="Helvetica"];
+
+    ccdf_file [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="lightgrey" colspan="3"><b>CCDF File</b></td></tr>
+        <tr><td border="0">Offset</td><td border="0">Section</td><td border="0">Size</td></tr>
+        <tr><td border="0" align="right">0</td><td width="200" height="40">Control Bytes Header</td><td width="230">22 bytes</td></tr>
+        <tr><td border="0" align="right">22</td><td width="200" height="40">Palette</td><td width="230">4ρ bytes</td></tr>
+        <tr><td border="0" align="right">22 + 4ρ</td><td width="200" height="40">Thumbnail</td><td width="230">4 · tw · th bytes</td></tr>
+        <tr><td border="0" align="right">22 + 4ρ + 4·tw·th</td><td width="200" height="40">Layer Controls</td><td width="230">15ℓ bytes</td></tr>
+        <tr><td border="0" align="right">22 + 4ρ + 4·tw·th + 15ℓ</td><td width="200" height="40">Layer Data</td><td width="230">sum of all compressed sizes</td></tr>
+      </table>>];
+}

@@ -1,6 +1,6 @@
 # CraftCorner
 
-This is the primary project access & management app.
+This is the primary project access & management app. It will be built in Rust as a PWA. Authentication will be via Google. 
 
 ## Desired Tabs
 
@@ -19,19 +19,19 @@ This is the primary project access & management app.
 
 
 
-For drawings in embroidery projects I should be able to go through a "thread blocking" workflow where it 
+For Crafting Corner Draft Files I should be able to go through a "thread blocking" workflow where it 
 
-1. identifies the DMC thread colors in a drawing
+1. identifies the DMC thread colors in a Crafting Corner Draft File
 2. lets me approve them as distinct colors, merge, or disregard a color. 
 3. creates a mapping from 1-# to the DMC color codes
 4. generates a legend
-5. generates labeled version of the drawing
+5. generates labeled version of the design
 6. shows me what colors I have and what I need to purchase (based on the thread tracker); allows me to add all missing colors to the shopping list for the project and "cart"
 
 ## Desired File Types
 
 1. Stitch counter - Allow multiple labeled counters on a single screen for a project. Add indicator to show whether I'm counting at the end of a row or the beginning (includes in-progress row?). Allow setting a goal for the counter
-2. Drawing (.ccdf)
+2. Crafting Corner Draft File (.ccdf)
 3. Notes - Rich text editor
 4. Shopping List - (allows note for an item, store I'm planning to get it from, etc). click button to add to "cart" so I get it the next time I'm out
 5. Image (png or jpeg)

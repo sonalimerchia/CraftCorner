@@ -1,0 +1,10 @@
+digraph ccdf_color {
+    node [shape=plaintext, fontname="Helvetica"];
+
+    ccdf_color [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="lightgrey" colspan="5"><b>Color (4 bytes)</b></td></tr>
+        <tr><td border="0" width="50">Offset</td><td border="0" width="155">+0</td><td border="0" width="155">+1</td><td border="0" width="155">+2</td><td border="0" width="155">+3</td></tr>
+        <tr><td border="0" align="right">0</td><td>R</td><td>G</td><td>B</td><td>A</td></tr>
+      </table>>];
+}

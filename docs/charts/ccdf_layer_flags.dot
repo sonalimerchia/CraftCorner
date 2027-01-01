@@ -1,0 +1,11 @@
+digraph ccdf_layer_flags {
+    node [shape=plaintext, fontname="Helvetica"];
+
+    ccdf_layer_flags [label=<
+      <table border="0" cellborder="1" cellspacing="0" cellpadding="6">
+        <tr><td bgcolor="lightgrey" colspan="9"><b>Layer Flags (1 byte)</b></td></tr>
+        <tr><td border="0">Bit</td><td border="0" width="75">7</td><td border="0" width="75">6</td><td border="0" width="75">5</td><td border="0" width="75">4</td><td border="0" width="75">3</td><td border="0" width="75">2</td><td border="0" width="75">1</td><td border="0" width="75">0</td></tr>
+        <tr><td border="0"></td><td>Visibility</td><td>isLine</td><td colspan="6">Reserved (0)</td></tr>
+        <tr><td border="0">Mask</td><td border="0">0x80</td><td border="0">0x40</td><td border="0" colspan="6"></td></tr>
+      </table>>];
+}
