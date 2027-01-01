@@ -1,0 +1,10 @@
+[package]
+name = "ccdf"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Reader for Crafting Corner Draft Files (see docs/ccdf_filetype.md)"
+
+[dependencies]
+crc32fast = "1.5"
+flate2 = "1"

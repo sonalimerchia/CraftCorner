@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Crafting Corner",
+  "short_name": "Crafting",
+  "description": "Manage craft projects, threads, and shopping lists.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e4e3db",
+  "theme_color": "#3c9245",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

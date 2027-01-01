@@ -1,0 +1,12 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+[serve]
+port = 8080
+
+# Writes sw.js with the exact (hashed) file list of this build.
+[[hooks]]
+stage = "post_build"
+command = "sh"
+command_arguments = ["scripts/build-sw.sh"]

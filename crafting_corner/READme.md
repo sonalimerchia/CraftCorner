@@ -36,3 +36,20 @@ For Crafting Corner Draft Files I should be able to go through a "thread blockin
 4. Shopping List - (allows note for an item, store I'm planning to get it from, etc). click button to add to "cart" so I get it the next time I'm out
 5. Image (png or jpeg)
 6. Link (with optional attached note)
+
+## Development
+
+Built with [Leptos](https://leptos.dev) (client-side rendered) and [Trunk](https://trunkrs.dev).
+
+```sh
+cargo install trunk --locked  # once
+trunk serve                   # dev server on http://localhost:8080
+trunk build --release         # static site in dist/
+cargo test -p ccdf            # file format tests
+```
+
+- `src/` - the app
+- `ccdf/` - Crafting Corner Draft File reader with no UI dependencies. Spec is in [docs](../docs/ccdf_filetype.md)
+- `scripts/` - generates the service worker, which precaches each release build. Dev builds don't cache
+
+The host must serve `index.html` for unknown paths, and should send `Cache-Control: no-cache` for `index.html` and `sw.js`.
