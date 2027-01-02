@@ -6,7 +6,7 @@ Migrations and models live in the [backend folder](../backend/READme.md). This w
 
 ## Initial Model Diagram
 
-![digram](./schema.svg)
+![digram](./charts/gen/schema.svg)
 
 ### User
 
